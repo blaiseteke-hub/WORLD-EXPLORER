@@ -1,0 +1,4987 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WORLD EXPLORER | Discover Beyond Limits</title>
+
+<meta name="description" content="Discover extraordinary destinations, luxury hotels, unforgettable travel experiences and exclusive holiday packages around the world.">
+
+<meta name="theme-color" content="#09251c">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<!-- THREE.JS -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- ICONS -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* ===================================
+   01. GLOBAL SETTINGS
+=================================== */
+
+:root {
+
+--green: #09251c;
+--green2: #143d2d;
+--green3: #1e513b;
+
+--gold: #c9a45c;
+--gold2: #e6cc8d;
+
+--white: #ffffff;
+--cream: #f7f6f1;
+--black: #111713;
+
+--gray: #777f78;
+
+--font-heading: 'Playfair Display', serif;
+--font-body: 'DM Sans', sans-serif;
+
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+
+font-family: var(--font-body);
+
+background: var(--cream);
+
+color: var(--black);
+
+overflow-x: hidden;
+
+}
+
+img {
+width: 100%;
+display: block;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+font-family: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+.container {
+
+width: 90%;
+max-width: 1450px;
+
+margin: auto;
+
+}
+
+.gold {
+color: var(--gold);
+}
+
+.section-padding {
+padding: 110px 0;
+}
+
+.section-label {
+
+font-size: 11px;
+
+letter-spacing: 4px;
+
+text-transform: uppercase;
+
+color: var(--gold);
+
+font-weight: 700;
+
+margin-bottom: 22px;
+
+}
+
+.section-title {
+
+font-family: var(--font-heading);
+
+font-size: clamp(38px, 5vw, 65px);
+
+font-weight: 400;
+
+line-height: 1.15;
+
+}
+
+.section-description {
+
+color: var(--gray);
+
+line-height: 1.9;
+
+font-size: 14px;
+
+max-width: 650px;
+
+margin-top: 20px;
+
+}
+
+.gold-button {
+
+display: inline-flex;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 12px;
+
+padding: 17px 28px;
+
+background: var(--gold);
+
+color: var(--green);
+
+font-size: 11px;
+
+font-weight: 800;
+
+letter-spacing: 1.5px;
+
+text-transform: uppercase;
+
+border: 1px solid var(--gold);
+
+transition: .4s;
+
+}
+
+.gold-button:hover {
+
+background: transparent;
+
+color: var(--gold);
+
+transform: translateY(-4px);
+
+box-shadow: 0 15px 35px #0002;
+
+}
+
+.outline-button {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 12px;
+
+padding: 16px 26px;
+
+border: 1px solid #ffffff80;
+
+color: white;
+
+font-size: 11px;
+
+letter-spacing: 1.5px;
+
+text-transform: uppercase;
+
+transition: .4s;
+
+}
+
+.outline-button:hover {
+
+background: white;
+
+color: var(--green);
+
+}
+
+
+/* ===================================
+   02. PRELOADER
+=================================== */
+
+#preloader {
+
+position: fixed;
+
+inset: 0;
+
+background: var(--green);
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+z-index: 99999;
+
+transition: opacity .7s, visibility .7s;
+
+}
+
+#preloader.hide {
+
+opacity: 0;
+
+visibility: hidden;
+
+}
+
+.loader-content {
+
+text-align: center;
+
+}
+
+.loader-logo {
+
+font-family: var(--font-heading);
+
+font-size: 35px;
+
+color: white;
+
+letter-spacing: 3px;
+
+}
+
+.loader-logo span {
+
+color: var(--gold);
+
+}
+
+.loader-line {
+
+width: 180px;
+
+height: 2px;
+
+background: #ffffff25;
+
+margin: 25px auto;
+
+overflow: hidden;
+
+}
+
+.loader-line::after {
+
+content: "";
+
+display: block;
+
+height: 100%;
+
+width: 40%;
+
+background: var(--gold);
+
+animation: loading 1s infinite;
+
+}
+
+@keyframes loading {
+
+from {transform: translateX(-100%);}
+
+to {transform: translateX(300%);}
+
+}
+
+
+/* ===================================
+   03. TOP BAR
+=================================== */
+
+.topbar {
+
+background: var(--green);
+
+color: white;
+
+padding: 11px 0;
+
+font-size: 10px;
+
+letter-spacing: 1.5px;
+
+}
+
+.topbar-content {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+}
+
+.topbar-right {
+
+display: flex;
+
+gap: 25px;
+
+}
+
+
+/* ===================================
+   04. NAVIGATION
+=================================== */
+
+header {
+
+position: absolute;
+
+top: 38px;
+
+width: 100%;
+
+z-index: 1000;
+
+padding: 23px 0;
+
+transition: .4s;
+
+}
+
+header.scrolled {
+
+position: fixed;
+
+top: 0;
+
+background: #09251cf5;
+
+backdrop-filter: blur(15px);
+
+padding: 15px 0;
+
+box-shadow: 0 5px 30px #0002;
+
+}
+
+.navbar {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+}
+
+.logo {
+
+font-family: var(--font-heading);
+
+font-size: 24px;
+
+letter-spacing: 1px;
+
+color: white;
+
+font-weight: 700;
+
+}
+
+.logo span {
+color: var(--gold);
+}
+
+.nav-links {
+
+display: flex;
+
+align-items: center;
+
+gap: 30px;
+
+}
+
+.nav-links a {
+
+color: white;
+
+font-size: 11px;
+
+text-transform: uppercase;
+
+letter-spacing: 1px;
+
+transition: .3s;
+
+}
+
+.nav-links a:hover {
+color: var(--gold);
+}
+
+.nav-actions {
+
+display: flex;
+
+align-items: center;
+
+gap: 18px;
+
+}
+
+.nav-actions button {
+
+background: transparent;
+
+border: none;
+
+color: white;
+
+font-size: 17px;
+
+}
+
+.nav-book {
+
+background: var(--gold)!important;
+
+color: var(--green)!important;
+
+padding: 14px 22px;
+
+font-size: 10px!important;
+
+font-weight: 800;
+
+letter-spacing: 1px;
+
+}
+
+.menu-toggle {
+
+display: none;
+
+}
+
+
+/* ===================================
+   05. HERO SECTION
+=================================== */
+
+.hero {
+
+min-height: 850px;
+
+height: 100vh;
+
+max-height: 1100px;
+
+position: relative;
+
+display: flex;
+
+align-items: center;
+
+background:
+
+linear-gradient(90deg,
+
+rgba(3,17,12,.88),
+
+rgba(3,17,12,.48),
+
+rgba(3,17,12,.08)),
+
+url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90');
+
+background-size: cover;
+
+background-position: center;
+
+overflow: hidden;
+
+}
+
+.hero::after {
+
+content: "";
+
+position: absolute;
+
+bottom: 0;
+
+height: 180px;
+
+width: 100%;
+
+background: linear-gradient(transparent,var(--green));
+
+}
+
+.hero-content {
+
+position: relative;
+
+z-index: 5;
+
+max-width: 800px;
+
+padding-top: 100px;
+
+animation: heroEnter 1.5s ease;
+
+}
+
+.hero-tag {
+
+display: flex;
+
+align-items: center;
+
+gap: 15px;
+
+color: var(--gold2);
+
+font-size: 11px;
+
+letter-spacing: 5px;
+
+text-transform: uppercase;
+
+margin-bottom: 30px;
+
+}
+
+.hero-tag::before {
+
+content: "";
+
+width: 40px;
+
+height: 1px;
+
+background: var(--gold);
+
+}
+
+.hero h1 {
+
+font-family: var(--font-heading);
+
+font-size: clamp(65px, 9vw, 115px);
+
+line-height: 1.02;
+
+font-weight: 400;
+
+color: white;
+
+margin-bottom: 30px;
+
+}
+
+.hero h1 em {
+
+color: var(--gold2);
+
+}
+
+.hero-text {
+
+font-size: 15px;
+
+line-height: 2;
+
+color: #e2e5e1;
+
+max-width: 520px;
+
+margin-bottom: 40px;
+
+}
+
+.hero-buttons {
+
+display: flex;
+
+gap: 18px;
+
+flex-wrap: wrap;
+
+}
+
+.hero-meta {
+
+position: absolute;
+
+bottom: 55px;
+
+left: 5%;
+
+right: 5%;
+
+z-index: 10;
+
+display: flex;
+
+justify-content: space-between;
+
+color: white;
+
+font-size: 10px;
+
+letter-spacing: 3px;
+
+text-transform: uppercase;
+
+}
+
+@keyframes heroEnter {
+
+from {
+
+opacity: 0;
+
+transform: translateY(60px);
+
+}
+
+to {
+
+opacity: 1;
+
+transform: translateY(0);
+
+}
+
+}
+
+
+/* ===================================
+   06. 3D GLOBE
+=================================== */
+
+.globe-box {
+
+position: absolute;
+
+right: 4%;
+
+top: 50%;
+
+transform: translateY(-50%);
+
+width: 450px;
+
+height: 450px;
+
+z-index: 4;
+
+pointer-events: none;
+
+}
+
+#globe {
+
+width: 100%;
+
+height: 100%;
+
+}
+
+
+/* ===================================
+   07. SEARCH PANEL
+=================================== */
+
+.search-section {
+
+position: relative;
+
+z-index: 20;
+
+margin-top: -60px;
+
+}
+
+.search-panel {
+
+background: white;
+
+padding: 30px;
+
+box-shadow: 0 20px 70px #00000012;
+
+display: grid;
+
+grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+
+gap: 20px;
+
+align-items: end;
+
+}
+
+.search-field label {
+
+display: block;
+
+font-size: 10px;
+
+text-transform: uppercase;
+
+letter-spacing: 1.5px;
+
+color: var(--gray);
+
+margin-bottom: 12px;
+
+font-weight: 700;
+
+}
+
+.search-field input,
+.search-field select {
+
+width: 100%;
+
+border: none;
+
+border-bottom: 1px solid #ddd;
+
+padding: 12px 0;
+
+font-size: 13px;
+
+background: transparent;
+
+outline: none;
+
+color: var(--green);
+
+}
+
+.search-button {
+
+height: 48px;
+
+padding: 0 25px;
+
+background: var(--green);
+
+color: white;
+
+border: none;
+
+font-size: 11px;
+
+font-weight: 700;
+
+letter-spacing: 1px;
+
+}
+
+
+/* ===================================
+   08. INTRODUCTION
+=================================== */
+
+.introduction {
+
+text-align: center;
+
+padding: 150px 0 100px;
+
+}
+
+.introduction .section-description {
+
+margin: 25px auto;
+
+}
+
+.intro-symbol {
+
+font-size: 35px;
+
+color: var(--gold);
+
+margin-top: 35px;
+
+}
+
+
+/* ===================================
+   09. DESTINATIONS
+=================================== */
+
+.destinations {
+
+background: var(--cream);
+
+}
+
+.section-heading {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: end;
+
+gap: 30px;
+
+margin-bottom: 50px;
+
+}
+
+.destination-filters {
+
+display: flex;
+
+gap: 12px;
+
+flex-wrap: wrap;
+
+margin-bottom: 35px;
+
+}
+
+.filter-btn {
+
+border: 1px solid #ddd;
+
+padding: 12px 20px;
+
+background: transparent;
+
+color: var(--gray);
+
+font-size: 10px;
+
+text-transform: uppercase;
+
+letter-spacing: 1px;
+
+transition: .3s;
+
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+
+background: var(--green);
+
+border-color: var(--green);
+
+color: white;
+
+}
+
+.destination-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3,1fr);
+
+gap: 25px;
+
+}
+
+.destination-card {
+
+position: relative;
+
+height: 450px;
+
+overflow: hidden;
+
+background: #ddd;
+
+transform-style: preserve-3d;
+
+transition: transform .3s;
+
+}
+
+.destination-card.hidden {
+
+display: none;
+
+}
+
+.destination-card img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+transition: transform 1s;
+
+}
+
+.destination-card:hover img {
+
+transform: scale(1.12);
+
+}
+
+.destination-card::after {
+
+content: "";
+
+position: absolute;
+
+inset: 0;
+
+background: linear-gradient(transparent 30%,#000b);
+
+}
+
+.destination-info {
+
+position: absolute;
+
+bottom: 30px;
+
+left: 30px;
+
+right: 25px;
+
+z-index: 3;
+
+color: white;
+
+transform: translateZ(35px);
+
+}
+
+.destination-info small {
+
+color: var(--gold2);
+
+text-transform: uppercase;
+
+letter-spacing: 3px;
+
+font-size: 10px;
+
+}
+
+.destination-info h3 {
+
+font-family: var(--font-heading);
+
+font-size: 34px;
+
+font-weight: 400;
+
+margin: 10px 0;
+
+}
+
+.destination-info p {
+
+font-size: 12px;
+
+color: #ddd;
+
+}
+
+.destination-arrow {
+
+position: absolute;
+
+right: 25px;
+
+bottom: 35px;
+
+width: 42px;
+
+height: 42px;
+
+border: 1px solid #ffffff80;
+
+border-radius: 50%;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+color: white;
+
+}
+
+
+/* ===================================
+   10. WORLD MAP
+=================================== */
+
+.world-map-section {
+
+background: var(--green);
+
+color: white;
+
+padding: 120px 0;
+
+overflow: hidden;
+
+}
+
+.map-layout {
+
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+align-items: center;
+
+gap: 60px;
+
+}
+
+.map-copy h2 {
+
+font-family: var(--font-heading);
+
+font-size: clamp(40px,5vw,65px);
+
+font-weight: 400;
+
+line-height: 1.2;
+
+}
+
+.map-copy p {
+
+color: #bdc9c1;
+
+line-height: 2;
+
+font-size: 14px;
+
+margin: 25px 0 35px;
+
+}
+
+.map-continents {
+
+display: grid;
+
+grid-template-columns: repeat(2,1fr);
+
+gap: 15px;
+
+}
+
+.continent {
+
+padding: 18px;
+
+border: 1px solid #ffffff30;
+
+color: white;
+
+background: transparent;
+
+text-align: left;
+
+font-size: 12px;
+
+transition: .3s;
+
+}
+
+.continent:hover,
+.continent.active {
+
+background: var(--gold);
+
+color: var(--green);
+
+}
+
+.map-visual {
+
+height: 430px;
+
+position: relative;
+
+}
+
+#worldMapGlobe {
+
+width: 100%;
+
+height: 100%;
+
+}
+
+.map-note {
+
+text-align: center;
+
+font-size: 10px;
+
+letter-spacing: 2px;
+
+color: var(--gold);
+
+}
+
+
+/* ===================================
+   11. LUXURY EXPERIENCES
+=================================== */
+
+.experience {
+
+padding: 120px 0;
+
+background: white;
+
+}
+
+.experience-grid {
+
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+gap: 80px;
+
+align-items: center;
+
+}
+
+.experience-photo {
+
+height: 600px;
+
+position: relative;
+
+}
+
+.experience-photo img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+}
+
+.photo-caption {
+
+position: absolute;
+
+bottom: -25px;
+
+right: -25px;
+
+background: var(--gold);
+
+padding: 25px 35px;
+
+color: var(--green);
+
+font-family: var(--font-heading);
+
+font-size: 23px;
+
+}
+
+.experience-copy h2 {
+
+font-family: var(--font-heading);
+
+font-size: clamp(40px,5vw,65px);
+
+font-weight: 400;
+
+line-height: 1.2;
+
+}
+
+.experience-copy p {
+
+font-size: 14px;
+
+color: var(--gray);
+
+line-height: 2;
+
+margin: 25px 0 35px;
+
+}
+
+.experience-list {
+
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+gap: 20px;
+
+margin-bottom: 35px;
+
+}
+
+.experience-item {
+
+display: flex;
+
+gap: 12px;
+
+align-items: center;
+
+font-size: 12px;
+
+}
+
+.experience-item i {
+
+color: var(--gold);
+
+font-size: 17px;
+
+}
+
+
+/* ===================================
+   12. HOLIDAY PACKAGES
+=================================== */
+
+.packages {
+
+background: #f0eee7;
+
+}
+
+.package-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3,1fr);
+
+gap: 25px;
+
+}
+
+.package-card {
+
+background: white;
+
+overflow: hidden;
+
+transition: .4s;
+
+}
+
+.package-card:hover {
+
+transform: translateY(-10px);
+
+box-shadow: 0 25px 60px #00000012;
+
+}
+
+.package-image {
+
+height: 250px;
+
+position: relative;
+
+overflow: hidden;
+
+}
+
+.package-image img {
+
+height: 100%;
+
+object-fit: cover;
+
+transition: .7s;
+
+}
+
+.package-card:hover img {
+
+transform: scale(1.1);
+
+}
+
+.package-badge {
+
+position: absolute;
+
+top: 20px;
+
+left: 20px;
+
+background: var(--gold);
+
+color: var(--green);
+
+padding: 9px 14px;
+
+font-size: 9px;
+
+font-weight: 800;
+
+letter-spacing: 1px;
+
+text-transform: uppercase;
+
+}
+
+.package-content {
+
+padding: 28px;
+
+}
+
+.package-content small {
+
+color: var(--gold);
+
+font-size: 10px;
+
+letter-spacing: 2px;
+
+text-transform: uppercase;
+
+}
+
+.package-content h3 {
+
+font-family: var(--font-heading);
+
+font-size: 27px;
+
+font-weight: 400;
+
+margin: 12px 0;
+
+}
+
+.package-content p {
+
+font-size: 12px;
+
+color: var(--gray);
+
+line-height: 1.8;
+
+}
+
+.package-footer {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+border-top: 1px solid #eee;
+
+padding-top: 20px;
+
+margin-top: 22px;
+
+}
+
+.package-price {
+
+font-size: 22px;
+
+font-family: var(--font-heading);
+
+color: var(--green);
+
+}
+
+.package-price span {
+
+display: block;
+
+font-family: var(--font-body);
+
+font-size: 9px;
+
+color: var(--gray);
+
+}
+
+
+/* ===================================
+   13. HOTEL SECTION
+=================================== */
+
+.hotels {
+
+background: white;
+
+}
+
+.hotel-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3,1fr);
+
+gap: 25px;
+
+}
+
+.hotel-card {
+
+border: 1px solid #eee;
+
+background: white;
+
+transition: .4s;
+
+}
+
+.hotel-card:hover {
+
+box-shadow: 0 20px 50px #00000010;
+
+transform: translateY(-8px);
+
+}
+
+.hotel-image {
+
+height: 240px;
+
+position: relative;
+
+overflow: hidden;
+
+}
+
+.hotel-image img {
+
+height: 100%;
+
+object-fit: cover;
+
+transition: .7s;
+
+}
+
+.hotel-card:hover img {
+
+transform: scale(1.1);
+
+}
+
+.hotel-rating {
+
+position: absolute;
+
+top: 18px;
+
+right: 18px;
+
+background: white;
+
+padding: 9px 12px;
+
+font-size: 11px;
+
+}
+
+.hotel-rating i {
+
+color: var(--gold);
+
+}
+
+.hotel-content {
+
+padding: 25px;
+
+}
+
+.hotel-location {
+
+font-size: 10px;
+
+color: var(--gold);
+
+text-transform: uppercase;
+
+letter-spacing: 2px;
+
+}
+
+.hotel-content h3 {
+
+font-family: var(--font-heading);
+
+font-size: 24px;
+
+font-weight: 400;
+
+margin: 12px 0;
+
+}
+
+.hotel-content p {
+
+color: var(--gray);
+
+font-size: 12px;
+
+}
+
+.hotel-bottom {
+
+margin-top: 22px;
+
+padding-top: 20px;
+
+border-top: 1px solid #eee;
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+font-size: 12px;
+
+}
+
+.hotel-price {
+
+font-family: var(--font-heading);
+
+font-size: 21px;
+
+color: var(--green);
+
+}
+
+
+/* ===================================
+   14. TRAVEL GALLERY
+=================================== */
+
+.gallery {
+
+background: var(--green);
+
+color: white;
+
+padding: 110px 0;
+
+}
+
+.gallery-grid {
+
+display: grid;
+
+grid-template-columns: 1.3fr 1fr 1fr;
+
+grid-template-rows: 240px 240px;
+
+gap: 15px;
+
+margin-top: 50px;
+
+}
+
+.gallery-item {
+
+overflow: hidden;
+
+position: relative;
+
+}
+
+.gallery-item:first-child {
+
+grid-row: span 2;
+
+}
+
+.gallery-item img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+transition: .7s;
+
+}
+
+.gallery-item:hover img {
+
+transform: scale(1.1);
+
+}
+
+.gallery-item::after {
+
+content: "DISCOVER THE WORLD";
+
+position: absolute;
+
+bottom: 20px;
+
+left: 20px;
+
+font-size: 9px;
+
+letter-spacing: 2px;
+
+color: white;
+
+text-shadow: 0 2px 8px #000;
+
+}
+
+
+/* ===================================
+   15. TRAVEL GUIDES
+=================================== */
+
+.guides {
+
+background: var(--cream);
+
+}
+
+.guide-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3,1fr);
+
+gap: 25px;
+
+}
+
+.guide-card {
+
+background: white;
+
+}
+
+.guide-image {
+
+height: 230px;
+
+overflow: hidden;
+
+}
+
+.guide-image img {
+
+height: 100%;
+
+object-fit: cover;
+
+transition: .7s;
+
+}
+
+.guide-card:hover img {
+
+transform: scale(1.08);
+
+}
+
+.guide-content {
+
+padding: 25px;
+
+}
+
+.guide-content small {
+
+font-size: 10px;
+
+color: var(--gold);
+
+letter-spacing: 2px;
+
+text-transform: uppercase;
+
+}
+
+.guide-content h3 {
+
+font-family: var(--font-heading);
+
+font-size: 24px;
+
+font-weight: 400;
+
+line-height: 1.4;
+
+margin: 15px 0;
+
+}
+
+.guide-content p {
+
+color: var(--gray);
+
+font-size: 12px;
+
+line-height: 1.8;
+
+}
+
+.guide-content a {
+
+display: inline-block;
+
+margin-top: 20px;
+
+font-size: 10px;
+
+font-weight: 800;
+
+letter-spacing: 1px;
+
+color: var(--green);
+
+}
+
+
+/* ===================================
+   16. TESTIMONIALS
+=================================== */
+
+.testimonials {
+
+background: white;
+
+text-align: center;
+
+}
+
+.testimonial-card {
+
+max-width: 850px;
+
+margin: 50px auto 0;
+
+padding: 55px;
+
+background: var(--cream);
+
+}
+
+.stars {
+
+color: var(--gold);
+
+letter-spacing: 5px;
+
+margin-bottom: 25px;
+
+}
+
+.testimonial-text {
+
+font-family: var(--font-heading);
+
+font-size: clamp(22px,3vw,34px);
+
+line-height: 1.6;
+
+font-style: italic;
+
+}
+
+.testimonial-author {
+
+margin-top: 35px;
+
+font-size: 12px;
+
+font-weight: 700;
+
+letter-spacing: 2px;
+
+text-transform: uppercase;
+
+}
+
+.testimonial-author span {
+
+display: block;
+
+color: var(--gray);
+
+font-size: 10px;
+
+font-weight: 400;
+
+margin-top: 8px;
+
+}
+
+
+/* ===================================
+   17. NEWSLETTER
+=================================== */
+
+.newsletter {
+
+background:
+
+linear-gradient(#09251ce8,#09251ce8),
+
+url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85') center/cover;
+
+padding: 110px 20px;
+
+text-align: center;
+
+color: white;
+
+}
+
+.newsletter h2 {
+
+font-family: var(--font-heading);
+
+font-size: clamp(40px,6vw,70px);
+
+font-weight: 400;
+
+margin-bottom: 20px;
+
+}
+
+.newsletter p {
+
+color: #c6d0c9;
+
+font-size: 13px;
+
+line-height: 1.8;
+
+}
+
+.newsletter-form {
+
+max-width: 550px;
+
+display: flex;
+
+margin: 35px auto 0;
+
+background: white;
+
+padding: 5px;
+
+}
+
+.newsletter-form input {
+
+flex: 1;
+
+border: none;
+
+outline: none;
+
+padding: 15px;
+
+min-width: 0;
+
+font-size: 12px;
+
+}
+
+.newsletter-form button {
+
+background: var(--gold);
+
+color: var(--green);
+
+border: none;
+
+padding: 0 25px;
+
+font-weight: 800;
+
+font-size: 10px;
+
+letter-spacing: 1px;
+
+}
+
+
+/* ===================================
+   18. CONTACT
+=================================== */
+
+.contact {
+
+background: var(--cream);
+
+}
+
+.contact-grid {
+
+display: grid;
+
+grid-template-columns: .8fr 1.2fr;
+
+gap: 70px;
+
+}
+
+.contact-info h2 {
+
+font-family: var(--font-heading);
+
+font-size: 50px;
+
+font-weight: 400;
+
+line-height: 1.2;
+
+}
+
+.contact-info p {
+
+font-size: 13px;
+
+color: var(--gray);
+
+line-height: 2;
+
+margin-top: 20px;
+
+}
+
+.contact-detail {
+
+display: flex;
+
+gap: 15px;
+
+align-items: center;
+
+margin-top: 30px;
+
+font-size: 12px;
+
+}
+
+.contact-detail i {
+
+color: var(--gold);
+
+font-size: 20px;
+
+}
+
+.contact-form {
+
+background: white;
+
+padding: 40px;
+
+}
+
+.form-row {
+
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+gap: 20px;
+
+}
+
+.form-group {
+
+margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+display: block;
+
+font-size: 10px;
+
+font-weight: 700;
+
+letter-spacing: 1px;
+
+margin-bottom: 10px;
+
+text-transform: uppercase;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+width: 100%;
+
+padding: 15px;
+
+border: 1px solid #e5e5e5;
+
+outline: none;
+
+font-size: 12px;
+
+background: white;
+
+}
+
+.form-group textarea {
+
+min-height: 120px;
+
+resize: vertical;
+
+}
+
+
+/* ===================================
+   19. FOOTER
+=================================== */
+
+footer {
+
+background: #061a13;
+
+color: white;
+
+padding: 80px 0 25px;
+
+}
+
+.footer-grid {
+
+display: grid;
+
+grid-template-columns: 2fr 1fr 1fr 1fr;
+
+gap: 45px;
+
+padding-bottom: 60px;
+
+}
+
+.footer-brand p {
+
+max-width: 300px;
+
+font-size: 12px;
+
+color: #aab8ae;
+
+line-height: 2;
+
+margin-top: 20px;
+
+}
+
+.footer-column h4 {
+
+font-size: 11px;
+
+color: var(--gold);
+
+letter-spacing: 2px;
+
+margin-bottom: 25px;
+
+text-transform: uppercase;
+
+}
+
+.footer-column a {
+
+display: block;
+
+color: #aab8ae;
+
+font-size: 12px;
+
+margin-bottom: 16px;
+
+transition: .3s;
+
+}
+
+.footer-column a:hover {
+
+color: var(--gold);
+
+}
+
+.social-links {
+
+display: flex;
+
+gap: 12px;
+
+margin-top: 25px;
+
+}
+
+.social-links a {
+
+width: 38px;
+
+height: 38px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+border: 1px solid #ffffff30;
+
+transition: .3s;
+
+}
+
+.social-links a:hover {
+
+background: var(--gold);
+
+color: var(--green);
+
+}
+
+.footer-bottom {
+
+border-top: 1px solid #ffffff20;
+
+padding-top: 25px;
+
+display: flex;
+
+justify-content: space-between;
+
+font-size: 10px;
+
+color: #aab8ae;
+
+}
+
+
+/* ===================================
+   20. BOOKING MODAL
+=================================== */
+
+.modal {
+
+position: fixed;
+
+inset: 0;
+
+background: #000b;
+
+z-index: 5000;
+
+display: none;
+
+align-items: center;
+
+justify-content: center;
+
+padding: 20px;
+
+}
+
+.modal.show {
+
+display: flex;
+
+}
+
+.modal-box {
+
+background: white;
+
+width: 100%;
+
+max-width: 600px;
+
+max-height: 90vh;
+
+overflow-y: auto;
+
+padding: 40px;
+
+position: relative;
+
+animation: modalIn .4s ease;
+
+}
+
+@keyframes modalIn {
+
+from {
+
+opacity: 0;
+
+transform: translateY(40px);
+
+}
+
+to {
+
+opacity: 1;
+
+transform: translateY(0);
+
+}
+
+}
+
+.modal-close {
+
+position: absolute;
+
+right: 20px;
+
+top: 20px;
+
+border: none;
+
+background: transparent;
+
+font-size: 25px;
+
+}
+
+.modal-box h2 {
+
+font-family: var(--font-heading);
+
+font-size: 35px;
+
+font-weight: 400;
+
+color: var(--green);
+
+margin-bottom: 10px;
+
+}
+
+.modal-box>p {
+
+color: var(--gray);
+
+font-size: 12px;
+
+line-height: 1.8;
+
+margin-bottom: 30px;
+
+}
+
+
+/* ===================================
+   21. SCROLL ANIMATIONS
+=================================== */
+
+.reveal {
+
+opacity: 0;
+
+transform: translateY(45px);
+
+transition: opacity .9s ease, transform .9s ease;
+
+}
+
+.reveal.active {
+
+opacity: 1;
+
+transform: translateY(0);
+
+}
+
+
+/* ===================================
+   22. BACK TO TOP
+=================================== */
+
+.back-top {
+
+position: fixed;
+
+right: 25px;
+
+bottom: 25px;
+
+width: 45px;
+
+height: 45px;
+
+background: var(--gold);
+
+color: var(--green);
+
+border: none;
+
+z-index: 1000;
+
+display: none;
+
+align-items: center;
+
+justify-content: center;
+
+box-shadow: 0 5px 20px #0002;
+
+}
+
+.back-top.show {
+
+display: flex;
+
+}
+
+
+/* ===================================
+   23. RESPONSIVE DESIGN
+=================================== */
+
+@media(max-width:1100px) {
+
+.globe-box {
+
+width: 330px;
+
+height: 330px;
+
+right: -30px;
+
+opacity: .6;
+
+}
+
+.nav-links {
+
+gap: 15px;
+
+}
+
+.search-panel {
+
+grid-template-columns: repeat(2,1fr);
+
+}
+
+.destination-grid,
+.package-grid,
+.hotel-grid {
+
+grid-template-columns: repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:800px) {
+
+.topbar-right {
+
+display: none;
+
+}
+
+.menu-toggle {
+
+display: block;
+
+background: transparent;
+
+border: none;
+
+color: white;
+
+font-size: 24px;
+
+}
+
+.nav-links {
+
+display: none;
+
+position: absolute;
+
+top: 80px;
+
+left: 5%;
+
+width: 90%;
+
+background: var(--green);
+
+padding: 30px;
+
+flex-direction: column;
+
+align-items: flex-start;
+
+box-shadow: 0 15px 40px #0004;
+
+}
+
+.nav-links.open {
+
+display: flex;
+
+}
+
+.nav-actions .nav-book {
+
+display: none;
+
+}
+
+.globe-box {
+
+width: 260px;
+
+height: 260px;
+
+right: -90px;
+
+top: 35%;
+
+opacity: .3;
+
+}
+
+.hero {
+
+min-height: 800px;
+
+}
+
+.hero h1 {
+
+font-size: 65px;
+
+}
+
+.search-panel {
+
+grid-template-columns: 1fr 1fr;
+
+}
+
+.destination-grid,
+.package-grid,
+.hotel-grid {
+
+grid-template-columns: 1fr 1fr;
+
+}
+
+.map-layout,
+.experience-grid,
+.contact-grid {
+
+grid-template-columns: 1fr;
+
+}
+
+.map-visual {
+
+height: 350px;
+
+}
+
+.experience-photo {
+
+height: 450px;
+
+}
+
+.footer-grid {
+
+grid-template-columns: 1fr 1fr;
+
+}
+
+}
+
+@media(max-width:550px) {
+
+.section-padding {
+
+padding: 80px 0;
+
+}
+
+.topbar {
+
+font-size: 8px;
+
+}
+
+.logo {
+
+font-size: 19px;
+
+}
+
+.hero {
+
+min-height: 760px;
+
+}
+
+.hero h1 {
+
+font-size: 54px;
+
+}
+
+.hero-text {
+
+font-size: 13px;
+
+}
+
+.hero-meta {
+
+font-size: 8px;
+
+}
+
+.search-panel {
+
+grid-template-columns: 1fr;
+
+padding: 25px;
+
+}
+
+.destination-grid,
+.package-grid,
+.hotel-grid {
+
+grid-template-columns: 1fr;
+
+}
+
+.destination-card {
+
+height: 420px;
+
+}
+
+.section-heading {
+
+flex-direction: column;
+
+align-items: flex-start;
+
+}
+
+.gallery-grid {
+
+grid-template-columns: 1fr 1fr;
+
+grid-template-rows: 220px 180px 180px;
+
+}
+
+.gallery-item:first-child {
+
+grid-column: span 2;
+
+grid-row: auto;
+
+}
+
+.testimonial-card {
+
+padding: 30px 20px;
+
+}
+
+.form-row {
+
+grid-template-columns: 1fr;
+
+gap: 0;
+
+}
+
+.contact-form {
+
+padding: 25px;
+
+}
+
+.newsletter-form {
+
+flex-direction: column;
+
+gap: 5px;
+
+}
+
+.newsletter-form button {
+
+padding: 17px;
+
+}
+
+.footer-grid {
+
+grid-template-columns: 1fr 1fr;
+
+gap: 30px;
+
+}
+
+.footer-bottom {
+
+flex-direction: column;
+
+gap: 15px;
+
+}
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+* {
+
+animation-duration:.01ms!important;
+
+transition-duration:.01ms!important;
+
+scroll-behavior:auto!important;
+
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ===================================
+     PRELOADER
+=================================== -->
+
+<div id="preloader">
+
+<div class="loader-content">
+
+<div class="loader-logo">
+
+WORLD<span>EXPLORER.</span>
+
+</div>
+
+<div class="loader-line"></div>
+
+<p style="color:#c9a45c;font-size:9px;letter-spacing:4px;">
+
+PREPARING YOUR JOURNEY
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- ===================================
+     TOP BAR
+=================================== -->
+
+<div class="topbar">
+
+<div class="container topbar-content">
+
+<p>✦ YOUR JOURNEY. OUR WORLD.</p>
+
+<div class="topbar-right">
+
+<span>INTERNATIONAL TRAVEL</span>
+
+<span>✉ hello@worldexplorer.com</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ===================================
+     NAVIGATION
+=================================== -->
+
+<header id="header">
+
+<div class="container navbar">
+
+<a href="#home" class="logo">
+
+WORLD<span>EXPLORER.</span>
+
+</a>
+
+
+<nav class="nav-links" id="navLinks">
+
+<a href="#home">Home</a>
+
+<a href="#destinations">Destinations</a>
+
+<a href="#packages">Packages</a>
+
+<a href="#hotels">Hotels</a>
+
+<a href="#guides">Travel Guides</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+
+<div class="nav-actions">
+
+<button aria-label="Search" onclick="document.querySelector('#travelSearch').scrollIntoView({behavior:'smooth'})">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</button>
+
+<button class="nav-book" onclick="openBooking()">
+
+BOOK YOUR TRIP
+
+</button>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- ===================================
+     HERO
+=================================== -->
+
+<section class="hero" id="home">
+
+<div class="container">
+
+<div class="hero-content">
+
+<p class="hero-tag">
+
+THE ART OF DISCOVERING THE WORLD
+
+</p>
+
+<h1>
+
+Discover<br>
+
+Beyond <em>Limits.</em>
+
+</h1>
+
+<p class="hero-text">
+
+Explore breathtaking destinations, experience extraordinary cultures and create unforgettable memories.
+
+Your next great adventure begins here.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<a href="#destinations" class="gold-button">
+
+EXPLORE DESTINATIONS
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+<a href="#experience" class="outline-button">
+
+DISCOVER OUR WORLD
+
+<i class="fa-solid fa-play"></i>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- 3D GLOBE -->
+
+<div class="globe-box">
+
+<div id="globe"></div>
+
+</div>
+
+
+<div class="hero-meta">
+
+<span>01 — DISCOVER THE WORLD</span>
+
+<span>SCROLL TO EXPLORE ↓</span>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     SEARCH
+=================================== -->
+
+<section class="search-section container" id="travelSearch">
+
+<div class="search-panel">
+
+<div class="search-field">
+
+<label>Where do you want to go?</label>
+
+<input id="searchDestination" type="text" placeholder="Enter destination...">
+
+</div>
+
+
+<div class="search-field">
+
+<label>Travel date</label>
+
+<input type="date" id="travelDate">
+
+</div>
+
+
+<div class="search-field">
+
+<label>Travelers</label>
+
+<select id="travelers">
+
+<option>1 Traveler</option>
+
+<option>2 Travelers</option>
+
+<option>3 Travelers</option>
+
+<option>4 Travelers</option>
+
+<option>5+ Travelers</option>
+
+</select>
+
+</div>
+
+
+<div class="search-field">
+
+<label>Experience</label>
+
+<select id="travelType">
+
+<option value="all">All Experiences</option>
+
+<option value="adventure">Adventure</option>
+
+<option value="luxury">Luxury</option>
+
+<option value="culture">Culture</option>
+
+<option value="beach">Beach</option>
+
+</select>
+
+</div>
+
+
+<button class="search-button" onclick="searchDestinations()">
+
+SEARCH <i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+<p id="searchMessage" style="font-size:12px;margin-top:12px;color:#777;"></p>
+
+</section>
+
+
+
+<!-- ===================================
+     INTRODUCTION
+=================================== -->
+
+<section class="introduction container reveal">
+
+<p class="section-label">
+
+WELCOME TO WORLD EXPLORER
+
+</p>
+
+<h2 class="section-title">
+
+The World Is Full of<br>
+
+<span class="gold">Extraordinary Stories.</span>
+
+</h2>
+
+<p class="section-description">
+
+We believe travel is more than moving from one destination to another.
+
+It is about discovering new cultures, experiencing beautiful places and creating memories that stay with you forever.
+
+</p>
+
+<div class="intro-symbol">
+
+✧
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     DESTINATIONS
+=================================== -->
+
+<section class="destinations section-padding" id="destinations">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div>
+
+<p class="section-label">EXPLORE THE WORLD</p>
+
+<h2 class="section-title">
+
+Exceptional <span class="gold">Destinations.</span>
+
+</h2>
+
+<p class="section-description">
+
+Discover some of the world's most remarkable travel destinations.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="destination-filters reveal">
+
+<button class="filter-btn active" data-filter="all">All Destinations</button>
+
+<button class="filter-btn" data-filter="africa">Africa</button>
+
+<button class="filter-btn" data-filter="europe">Europe</button>
+
+<button class="filter-btn" data-filter="asia">Asia</button>
+
+<button class="filter-btn" data-filter="america">Americas</button>
+
+</div>
+
+
+<div class="destination-grid" id="destinationGrid">
+
+
+<article class="destination-card reveal" data-region="europe" data-name="switzerland">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=85" alt="Swiss Alps">
+
+<div class="destination-info">
+
+<small>EUROPE · SWITZERLAND</small>
+
+<h3>The Swiss Alps</h3>
+
+<p>Discover breathtaking mountain landscapes.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+<article class="destination-card reveal" data-region="asia" data-name="japan">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85" alt="Japan">
+
+<div class="destination-info">
+
+<small>ASIA · JAPAN</small>
+
+<h3>Kyoto</h3>
+
+<p>Experience timeless Japanese culture.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+<article class="destination-card reveal" data-region="africa" data-name="kenya">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85" alt="African safari">
+
+<div class="destination-info">
+
+<small>AFRICA · KENYA</small>
+
+<h3>Wild Africa</h3>
+
+<p>Discover the magic of African wildlife.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+<article class="destination-card reveal" data-region="europe" data-name="italy">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Italy">
+
+<div class="destination-info">
+
+<small>EUROPE · ITALY</small>
+
+<h3>Amalfi Coast</h3>
+
+<p>Where elegance meets the Mediterranean.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+<article class="destination-card reveal" data-region="asia" data-name="maldives">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85" alt="Maldives">
+
+<div class="destination-info">
+
+<small>ASIA · MALDIVES</small>
+
+<h3>Maldives</h3>
+
+<p>Escape into tropical paradise.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+<article class="destination-card reveal" data-region="america" data-name="canada">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1503614472-8c93d56cd7b2?auto=format&fit=crop&w=1000&q=85" alt="Canadian mountains">
+
+<div class="destination-info">
+
+<small>NORTH AMERICA · CANADA</small>
+
+<h3>Canadian Rockies</h3>
+
+<p>Explore nature at its most magnificent.</p>
+
+</div>
+
+<div class="destination-arrow">↗</div>
+
+</article>
+
+
+</div>
+
+<p id="destinationMessage" style="margin-top:20px;font-size:12px;color:#777;" aria-live="polite"></p>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     WORLD MAP
+=================================== -->
+
+<section class="world-map-section">
+
+<div class="container map-layout">
+
+<div class="map-copy reveal">
+
+<p class="section-label">YOUR WORLD AWAITS</p>
+
+<h2>
+
+One Planet.<br>
+
+Endless <span class="gold">Possibilities.</span>
+
+</h2>
+
+<p>
+
+From the beautiful landscapes of Africa to the historic cities of Europe and the tropical islands of Asia, explore the world one destination at a time.
+
+</p>
+
+
+<div class="map-continents">
+
+<button class="continent active" data-continent="Africa">
+
+🌍 Africa
+
+</button>
+
+<button class="continent" data-continent="Europe">
+
+🏛 Europe
+
+</button>
+
+<button class="continent" data-continent="Asia">
+
+🌏 Asia
+
+</button>
+
+<button class="continent" data-continent="Americas">
+
+🌎 Americas
+
+</button>
+
+<button class="continent" data-continent="Oceania">
+
+🌊 Oceania
+
+</button>
+
+<button class="continent" data-continent="Antarctica">
+
+❄ Antarctica
+
+</button>
+
+</div>
+
+<p id="continentMessage" style="color:var(--gold);font-size:12px;margin-top:20px;" aria-live="polite">
+
+Explore the diverse landscapes and cultures of Africa.
+
+</p>
+
+</div>
+
+
+<div class="map-visual reveal">
+
+<div id="worldMapGlobe"></div>
+
+<p class="map-note">EXPLORE OUR BEAUTIFUL PLANET</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     EXPERIENCE
+=================================== -->
+
+<section class="experience section-padding" id="experience">
+
+<div class="container experience-grid">
+
+<div class="experience-photo reveal">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=90" alt="Luxury nature experience">
+
+<div class="photo-caption">
+
+Travel Beyond Ordinary.
+
+</div>
+
+</div>
+
+
+<div class="experience-copy reveal">
+
+<p class="section-label">THE WORLD EXPLORER EXPERIENCE</p>
+
+<h2>
+
+Every Journey<br>
+
+Creates a <span class="gold">Story.</span>
+
+</h2>
+
+<p>
+
+We bring together extraordinary destinations, unique experiences and inspiring travel opportunities.
+
+Whether you dream of a luxury escape, a cultural adventure or an unforgettable family holiday, your next journey starts here.
+
+</p>
+
+
+<div class="experience-list">
+
+<div class="experience-item">
+
+<i class="fa-solid fa-hotel"></i>
+
+<span>Luxury Accommodation</span>
+
+</div>
+
+<div class="experience-item">
+
+<i class="fa-solid fa-plane"></i>
+
+<span>Travel Inspiration</span>
+
+</div>
+
+<div class="experience-item">
+
+<i class="fa-solid fa-compass"></i>
+
+<span>Curated Experiences</span>
+
+</div>
+
+<div class="experience-item">
+
+<i class="fa-solid fa-earth-africa"></i>
+
+<span>Global Destinations</span>
+
+</div>
+
+</div>
+
+
+<button class="gold-button" onclick="openBooking()">
+
+PLAN YOUR JOURNEY →
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     TRAVEL PACKAGES
+=================================== -->
+
+<section class="packages section-padding" id="packages">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div>
+
+<p class="section-label">EXCLUSIVE HOLIDAYS</p>
+
+<h2 class="section-title">
+
+Curated <span class="gold">Travel Packages.</span>
+
+</h2>
+
+<p class="section-description">
+
+Explore inspiring travel package ideas for your next adventure.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="package-grid">
+
+
+<article class="package-card reveal">
+
+<div class="package-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85" alt="Maldives holiday">
+
+<span class="package-badge">Luxury Escape</span>
+
+</div>
+
+<div class="package-content">
+
+<small>5 DAYS · MALDIVES</small>
+
+<h3>Tropical Paradise</h3>
+
+<p>
+
+Experience beautiful beaches, turquoise waters and extraordinary island scenery.
+
+</p>
+
+<div class="package-footer">
+
+<div class="package-price">
+
+$1,850
+
+<span>ILLUSTRATIVE PRICE / PERSON</span>
+
+</div>
+
+<button class="gold-button" onclick="openBooking('Tropical Paradise')">
+
+ENQUIRE
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+<article class="package-card reveal">
+
+<div class="package-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Italian holiday">
+
+<span class="package-badge">Cultural Escape</span>
+
+</div>
+
+<div class="package-content">
+
+<small>7 DAYS · ITALY</small>
+
+<h3>Italian Discovery</h3>
+
+<p>
+
+Explore beautiful coastal villages, historic architecture and authentic Italian culture.
+
+</p>
+
+<div class="package-footer">
+
+<div class="package-price">
+
+$2,200
+
+<span>ILLUSTRATIVE PRICE / PERSON</span>
+
+</div>
+
+<button class="gold-button" onclick="openBooking('Italian Discovery')">
+
+ENQUIRE
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+<article class="package-card reveal">
+
+<div class="package-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85" alt="African safari">
+
+<span class="package-badge">Adventure</span>
+
+</div>
+
+<div class="package-content">
+
+<small>6 DAYS · KENYA</small>
+
+<h3>African Safari</h3>
+
+<p>
+
+Discover extraordinary wildlife, unforgettable landscapes and African adventures.
+
+</p>
+
+<div class="package-footer">
+
+<div class="package-price">
+
+$1,450
+
+<span>ILLUSTRATIVE PRICE / PERSON</span>
+
+</div>
+
+<button class="gold-button" onclick="openBooking('African Safari')">
+
+ENQUIRE
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     HOTELS
+=================================== -->
+
+<section class="hotels section-padding" id="hotels">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div>
+
+<p class="section-label">EXCEPTIONAL STAYS</p>
+
+<h2 class="section-title">
+
+Discover <span class="gold">Luxury Hotels.</span>
+
+</h2>
+
+<p class="section-description">
+
+Explore accommodation inspiration for your next extraordinary holiday.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="hotel-grid">
+
+
+<article class="hotel-card reveal">
+
+<div class="hotel-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" alt="Luxury resort">
+
+<div class="hotel-rating">
+
+<i class="fa-solid fa-star"></i> 5.0
+
+</div>
+
+</div>
+
+<div class="hotel-content">
+
+<p class="hotel-location">MALDIVES</p>
+
+<h3>Ocean Paradise Resort</h3>
+
+<p>Luxury island accommodation and beautiful ocean views.</p>
+
+<div class="hotel-bottom">
+
+<span>Illustrative rate</span>
+
+<span class="hotel-price">$420 / night</span>
+
+</div>
+
+</div>
+
+</article>
+
+
+<article class="hotel-card reveal">
+
+<div class="hotel-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Luxury hotel pool">
+
+<div class="hotel-rating">
+
+<i class="fa-solid fa-star"></i> 4.9
+
+</div>
+
+</div>
+
+<div class="hotel-content">
+
+<p class="hotel-location">SWITZERLAND</p>
+
+<h3>Alpine Luxury Lodge</h3>
+
+<p>Exceptional mountain accommodation and peaceful scenery.</p>
+
+<div class="hotel-bottom">
+
+<span>Illustrative rate</span>
+
+<span class="hotel-price">$350 / night</span>
+
+</div>
+
+</div>
+
+</article>
+
+
+<article class="hotel-card reveal">
+
+<div class="hotel-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85" alt="Luxury resort exterior">
+
+<div class="hotel-rating">
+
+<i class="fa-solid fa-star"></i> 4.8
+
+</div>
+
+</div>
+
+<div class="hotel-content">
+
+<p class="hotel-location">BALI · INDONESIA</p>
+
+<h3>Emerald Garden Retreat</h3>
+
+<p>Relax in an elegant tropical-inspired resort.</p>
+
+<div class="hotel-bottom">
+
+<span>Illustrative rate</span>
+
+<span class="hotel-price">$190 / night</span>
+
+</div>
+
+</div>
+
+</article>
+
+
+</div>
+
+<p style="font-size:11px;color:#888;margin-top:25px;">
+
+Hotel names, ratings and prices above are illustrative examples, not verified live listings.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     TRAVEL GALLERY
+=================================== -->
+
+<section class="gallery">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div>
+
+<p class="section-label">VISUAL JOURNEYS</p>
+
+<h2 class="section-title">
+
+The Beauty of <span class="gold">Our World.</span>
+
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="gallery-grid reveal">
+
+
+<div class="gallery-item">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85" alt="Mountain landscape">
+
+</div>
+
+
+<div class="gallery-item">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=85" alt="Night sky">
+
+</div>
+
+
+<div class="gallery-item">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Travel landscape">
+
+</div>
+
+
+<div class="gallery-item">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85" alt="Lake scenery">
+
+</div>
+
+
+<div class="gallery-item">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=85" alt="Wildlife">
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     TRAVEL GUIDES
+=================================== -->
+
+<section class="guides section-padding" id="guides">
+
+<div class="container">
+
+<div class="section-heading reveal">
+
+<div>
+
+<p class="section-label">TRAVEL KNOWLEDGE</p>
+
+<h2 class="section-title">
+
+Explore Our <span class="gold">Travel Guides.</span>
+
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="guide-grid">
+
+
+<article class="guide-card reveal">
+
+<div class="guide-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=85" alt="Travel preparation">
+
+</div>
+
+<div class="guide-content">
+
+<small>TRAVEL TIPS</small>
+
+<h3>Essential Things to Know Before Travelling Internationally</h3>
+
+<p>Discover useful travel preparation tips, documentation and practical advice.</p>
+
+<a href="#contact">LEARN MORE →</a>
+
+</div>
+
+</article>
+
+
+<article class="guide-card reveal">
+
+<div class="guide-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?auto=format&fit=crop&w=900&q=85" alt="Travel adventure">
+
+</div>
+
+<div class="guide-content">
+
+<small>DESTINATION GUIDE</small>
+
+<h3>How to Choose Your Next Dream Destination</h3>
+
+<p>Explore ideas for choosing destinations according to your interests and budget.</p>
+
+<a href="#contact">LEARN MORE →</a>
+
+</div>
+
+</article>
+
+
+<article class="guide-card reveal">
+
+<div class="guide-image">
+
+<img loading="lazy" src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Nature travel">
+
+</div>
+
+<div class="guide-content">
+
+<small>RESPONSIBLE TRAVEL</small>
+
+<h3>Discover the Beauty of Sustainable Tourism</h3>
+
+<p>Learn how responsible tourism can help protect destinations and communities.</p>
+
+<a href="#contact">LEARN MORE →</a>
+
+</div>
+
+</article>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     TESTIMONIALS
+=================================== -->
+
+<section class="testimonials section-padding">
+
+<div class="container reveal">
+
+<p class="section-label">TRAVEL STORIES</p>
+
+<h2 class="section-title">
+
+Words From <span class="gold">Our Travellers.</span>
+
+</h2>
+
+
+<div class="testimonial-card">
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<p class="testimonial-text" id="testimonialText">
+
+"Travel opens your eyes to the beauty of the world. Every journey becomes a story worth telling."
+
+</p>
+
+<div class="testimonial-author">
+
+TRAVEL EXPERIENCE
+
+<span id="testimonialAuthor">World Explorer Community</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     NEWSLETTER
+=================================== -->
+
+<section class="newsletter">
+
+<div class="container reveal">
+
+<p class="section-label">STAY INSPIRED</p>
+
+<h2>Let the World Find You.</h2>
+
+<p>
+
+Receive inspiring destinations, travel ideas and exclusive offers.
+
+</p>
+
+
+<form class="newsletter-form" id="newsletterForm">
+
+<input type="email" placeholder="Enter your email address" required>
+
+<button type="submit">
+
+SUBSCRIBE →
+
+</button>
+
+</form>
+
+<p id="newsletterMessage" style="margin-top:20px;" aria-live="polite"></p>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     CONTACT
+=================================== -->
+
+<section class="contact section-padding" id="contact">
+
+<div class="container contact-grid">
+
+
+<div class="contact-info reveal">
+
+<p class="section-label">LET'S TALK TRAVEL</p>
+
+<h2>
+
+Your Next<br>
+
+Adventure <span class="gold">Starts Here.</span>
+
+</h2>
+
+<p>
+
+Have questions about destinations, travel packages or accommodation?
+
+Our team would love to hear from you.
+
+</p>
+
+
+<div class="contact-detail">
+
+<i class="fa-solid fa-envelope"></i>
+
+<span>hello@worldexplorer.com</span>
+
+</div>
+
+
+<div class="contact-detail">
+
+<i class="fa-solid fa-globe"></i>
+
+<span>International Travel Platform</span>
+
+</div>
+
+
+<div class="contact-detail">
+
+<i class="fa-solid fa-clock"></i>
+
+<span>Monday – Saturday</span>
+
+</div>
+
+</div>
+
+
+
+<div class="contact-form reveal">
+
+<form id="contactForm">
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Your Name</label>
+
+<input type="text" placeholder="Full name" required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Email Address</label>
+
+<input type="email" placeholder="Email address" required>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Subject</label>
+
+<select required>
+
+<option value="">Select a subject</option>
+
+<option>Travel Packages</option>
+
+<option>Destinations</option>
+
+<option>Hotels</option>
+
+<option>General Enquiry</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Your Message</label>
+
+<textarea placeholder="Tell us how we can help..." required></textarea>
+
+</div>
+
+
+<button type="submit" class="gold-button">
+
+SEND MESSAGE →
+
+</button>
+
+
+<p id="contactMessage" style="font-size:12px;margin-top:20px;" aria-live="polite"></p>
+
+</form>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================
+     FOOTER
+=================================== -->
+
+<footer>
+
+<div class="container">
+
+
+<div class="footer-grid">
+
+
+<div class="footer-brand">
+
+<a href="#home" class="logo">
+
+WORLD<span>EXPLORER.</span>
+
+</a>
+
+<p>
+
+Discover extraordinary destinations, experience different cultures and explore the beautiful world around you.
+
+</p>
+
+
+<div class="social-links">
+
+<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+
+<a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+
+<a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+
+<a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+
+</div>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Explore</h4>
+
+<a href="#home">Home</a>
+
+<a href="#destinations">Destinations</a>
+
+<a href="#packages">Packages</a>
+
+<a href="#hotels">Hotels</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Discover</h4>
+
+<a href="#guides">Travel Guides</a>
+
+<a href="#experience">Experiences</a>
+
+<a href="#gallery">Gallery</a>
+
+<a href="#contact">Contact</a>
+
+</div>
+
+
+<div class="footer-column">
+
+<h4>Information</h4>
+
+<a href="#contact">About Us</a>
+
+<a href="#contact">Privacy Policy</a>
+
+<a href="#contact">Terms & Conditions</a>
+
+<a href="#contact">Help Centre</a>
+
+</div>
+
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>© <span id="year"></span> WORLD EXPLORER. ALL RIGHTS RESERVED.</p>
+
+<p>DISCOVER BEYOND LIMITS. ✦</p>
+
+</div>
+
+
+</div>
+
+</footer>
+
+
+
+<!-- ===================================
+     BOOKING MODAL
+=================================== -->
+
+<div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+
+<div class="modal-box">
+
+<button class="modal-close" onclick="closeBooking()" aria-label="Close booking window">
+
+&times;
+
+</button>
+
+
+<h2 id="bookingTitle">Plan Your Journey.</h2>
+
+<p>
+
+Tell us about your dream holiday. This demonstration form will collect your travel preferences locally in the browser; connect a booking backend to receive real enquiries.
+
+</p>
+
+
+<form id="bookingForm">
+
+
+<div class="form-group">
+
+<label>Full Name</label>
+
+<input type="text" id="bookingName" required placeholder="Your full name">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Email Address</label>
+
+<input type="email" required placeholder="Your email">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Destination</label>
+
+<input type="text" id="bookingDestination" required placeholder="Where would you like to go?">
+
+</div>
+
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Departure Date</label>
+
+<input type="date" id="bookingDate" required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Travellers</label>
+
+<select id="bookingTravelers">
+
+<option>1</option>
+
+<option>2</option>
+
+<option>3</option>
+
+<option>4</option>
+
+<option>5+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Additional Information</label>
+
+<textarea placeholder="Tell us about your travel preferences..."></textarea>
+
+</div>
+
+
+<button type="submit" class="gold-button">
+
+SUBMIT TRAVEL REQUEST →
+
+</button>
+
+
+<p id="bookingMessage" style="font-size:12px;margin-top:20px;" aria-live="polite"></p>
+
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- BACK TO TOP -->
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+<!-- ===================================
+     JAVASCRIPT
+=================================== -->
+
+<script>
+
+
+/* ===================================
+   01. PRELOADER
+=================================== */
+
+window.addEventListener('load', () => {
+
+document.getElementById('preloader').classList.add('hide');
+
+});
+
+
+/* ===================================
+   02. HEADER SCROLL
+=================================== */
+
+const header = document.getElementById('header');
+
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', () => {
+
+header.classList.toggle('scrolled', window.scrollY > 100);
+
+backTop.classList.toggle('show', window.scrollY > 500);
+
+});
+
+
+backTop.addEventListener('click', () => {
+
+window.scrollTo({
+
+top: 0,
+
+behavior: 'smooth'
+
+});
+
+});
+
+
+/* ===================================
+   03. MOBILE MENU
+=================================== */
+
+const menuToggle = document.getElementById('menuToggle');
+
+const navLinks = document.getElementById('navLinks');
+
+
+menuToggle.addEventListener('click', () => {
+
+const open = navLinks.classList.toggle('open');
+
+menuToggle.setAttribute('aria-expanded', open);
+
+menuToggle.innerHTML = open
+
+? '<i class="fa-solid fa-xmark"></i>'
+
+: '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+link.addEventListener('click', () => {
+
+navLinks.classList.remove('open');
+
+menuToggle.setAttribute('aria-expanded','false');
+
+menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+});
+
+});
+
+
+/* ===================================
+   04. SCROLL REVEAL
+=================================== */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting) {
+
+entry.target.classList.add('active');
+
+revealObserver.unobserve(entry.target);
+
+}
+
+});
+
+}, {threshold:0.12});
+
+
+document.querySelectorAll('.reveal').forEach(element => {
+
+revealObserver.observe(element);
+
+});
+
+
+/* ===================================
+   05. DESTINATION FILTERS
+=================================== */
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+const destinationCards = document.querySelectorAll('.destination-card');
+
+
+filterButtons.forEach(button => {
+
+button.addEventListener('click', () => {
+
+filterButtons.forEach(btn => btn.classList.remove('active'));
+
+button.classList.add('active');
+
+const filter = button.dataset.filter;
+
+destinationCards.forEach(card => {
+
+const matches = filter === 'all' || card.dataset.region === filter;
+
+card.classList.toggle('hidden', !matches);
+
+});
+
+document.getElementById('destinationMessage').textContent =
+
+filter === 'all'
+
+? 'Showing all destinations.'
+
+: 'Showing destinations in ' + filter + '.';
+
+});
+
+});
+
+
+/* ===================================
+   06. DESTINATION SEARCH
+=================================== */
+
+function searchDestinations() {
+
+const query = document.getElementById('searchDestination').value.toLowerCase().trim();
+
+const date = document.getElementById('travelDate').value;
+
+const message = document.getElementById('searchMessage');
+
+let matches = 0;
+
+destinationCards.forEach(card => {
+
+const name = card.dataset.name;
+
+const region = card.dataset.region;
+
+const match = !query || name.includes(query) || region.includes(query);
+
+card.classList.toggle('hidden', !match);
+
+if(match) matches++;
+
+});
+
+filterButtons.forEach(btn => btn.classList.remove('active'));
+
+document.querySelector('[data-filter="all"]').classList.add('active');
+
+message.textContent = matches
+
+? matches + ' destination(s) found. Explore the results below.'
+
+: 'No matching destination found. Try another country or region.';
+
+if(date) {
+
+message.textContent += ' Selected travel date: ' + date + '.';
+
+}
+
+document.getElementById('destinations').scrollIntoView({
+
+behavior:'smooth'
+
+});
+
+}
+
+
+/* ===================================
+   07. DESTINATION CARD 3D EFFECT
+=================================== */
+
+document.querySelectorAll('.destination-card').forEach(card => {
+
+card.addEventListener('mousemove', event => {
+
+if(window.innerWidth < 900) return;
+
+const rect = card.getBoundingClientRect();
+
+const x = event.clientX - rect.left;
+
+const y = event.clientY - rect.top;
+
+const rotateX = (rect.height/2-y)/25;
+
+const rotateY = (x-rect.width/2)/25;
+
+card.style.transform =
+
+`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+
+});
+
+card.addEventListener('mouseleave', () => {
+
+card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+
+});
+
+});
+
+
+/* ===================================
+   08. INTERACTIVE CONTINENTS
+=================================== */
+
+const continentDescriptions = {
+
+Africa: 'Explore the diverse landscapes, wildlife and vibrant cultures of Africa.',
+
+Europe: 'Discover historic cities, iconic architecture and beautiful European landscapes.',
+
+Asia: 'Experience ancient traditions, modern cities and tropical destinations across Asia.',
+
+Americas: 'Explore spectacular mountains, vibrant cities and natural wonders across the Americas.',
+
+Oceania: 'Discover incredible islands, coastlines and natural beauty across Oceania.',
+
+Antarctica: 'Discover the extraordinary icy landscapes and unique environment of Antarctica.'
+
+};
+
+
+document.querySelectorAll('.continent').forEach(button => {
+
+button.addEventListener('click', () => {
+
+document.querySelectorAll('.continent').forEach(btn => btn.classList.remove('active'));
+
+button.classList.add('active');
+
+document.getElementById('continentMessage').textContent =
+
+continentDescriptions[button.dataset.continent];
+
+});
+
+});
+
+
+/* ===================================
+   09. BOOKING MODAL
+=================================== */
+
+const bookingModal = document.getElementById('bookingModal');
+
+
+function openBooking(destination = '') {
+
+bookingModal.classList.add('show');
+
+document.getElementById('bookingDestination').value = destination;
+
+document.body.style.overflow = 'hidden';
+
+document.querySelector('.modal-close').focus();
+
+}
+
+
+function closeBooking() {
+
+bookingModal.classList.remove('show');
+
+document.body.style.overflow = '';
+
+}
+
+
+bookingModal.addEventListener('click', event => {
+
+if(event.target === bookingModal) {
+
+closeBooking();
+
+}
+
+});
+
+
+document.addEventListener('keydown', event => {
+
+if(event.key === 'Escape') {
+
+closeBooking();
+
+}
+
+});
+
+
+/* ===================================
+   10. BOOKING FORM DEMONSTRATION
+=================================== */
+
+document.getElementById('bookingForm').addEventListener('submit', event => {
+
+event.preventDefault();
+
+document.getElementById('bookingMessage').textContent =
+
+'Your travel request has been prepared. Connect a secure backend to submit it to your travel team.';
+
+});
+
+
+/* ===================================
+   11. NEWSLETTER DEMONSTRATION
+=================================== */
+
+document.getElementById('newsletterForm').addEventListener('submit', event => {
+
+event.preventDefault();
+
+document.getElementById('newsletterMessage').textContent =
+
+'Thank you for your interest! Email subscription requires a mailing service integration.';
+
+event.target.reset();
+
+});
+
+
+/* ===================================
+   12. CONTACT FORM DEMONSTRATION
+=================================== */
+
+document.getElementById('contactForm').addEventListener('submit', event => {
+
+event.preventDefault();
+
+document.getElementById('contactMessage').textContent =
+
+'Thank you! Your message is ready for backend integration.';
+
+event.target.reset();
+
+});
+
+
+/* ===================================
+   13. CURRENT YEAR
+=================================== */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+/* ===================================
+   14. 3D GLOBE ENGINE
+=================================== */
+
+function createGlobe(containerId, size) {
+
+const container = document.getElementById(containerId);
+
+if(!container || !window.THREE) return null;
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+
+45,
+
+container.clientWidth/container.clientHeight,
+
+0.1,
+
+1000
+
+);
+
+camera.position.z = 4;
+
+
+const renderer = new THREE.WebGLRenderer({
+
+alpha:true,
+
+antialias:true
+
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+renderer.setSize(container.clientWidth,container.clientHeight);
+
+container.appendChild(renderer.domElement);
+
+
+/* EARTH SPHERE */
+
+const geometry = new THREE.SphereGeometry(1.35,64,64);
+
+
+const material = new THREE.MeshPhongMaterial({
+
+color:0x174c3b,
+
+emissive:0x061d16,
+
+shininess:45
+
+});
+
+
+const earth = new THREE.Mesh(geometry,material);
+
+scene.add(earth);
+
+
+/* GOLDEN WIREFRAME */
+
+const wireGeometry = new THREE.SphereGeometry(1.36,32,32);
+
+const wireMaterial = new THREE.MeshBasicMaterial({
+
+color:0xd8b56a,
+
+wireframe:true,
+
+transparent:true,
+
+opacity:.18
+
+});
+
+
+const wire = new THREE.Mesh(wireGeometry,wireMaterial);
+
+earth.add(wire);
+
+
+/* LIGHTS */
+
+const ambient = new THREE.AmbientLight(0xffffff,.9);
+
+scene.add(ambient);
+
+
+const goldLight = new THREE.PointLight(0xd8b56a,2);
+
+goldLight.position.set(3,3,4);
+
+scene.add(goldLight);
+
+
+const whiteLight = new THREE.PointLight(0xffffff,1);
+
+whiteLight.position.set(-3,-2,3);
+
+scene.add(whiteLight);
+
+
+/* STAR PARTICLES */
+
+const particles = new THREE.BufferGeometry();
+
+const positions = [];
+
+for(let i=0;i<500;i++) {
+
+positions.push(
+
+(Math.random()-.5)*12,
+
+(Math.random()-.5)*12,
+
+(Math.random()-.5)*12
+
+);
+
+}
+
+particles.setAttribute(
+
+'position',
+
+new THREE.Float32BufferAttribute(positions,3)
+
+);
+
+
+const particleMaterial = new THREE.PointsMaterial({
+
+color:0xd8b56a,
+
+size:.012,
+
+transparent:true,
+
+opacity:.65
+
+});
+
+
+const stars = new THREE.Points(particles,particleMaterial);
+
+scene.add(stars);
+
+
+/* MOUSE MOVEMENT */
+
+let mouseX=0;
+
+let mouseY=0;
+
+
+container.addEventListener('pointermove',event=>{
+
+const rect=container.getBoundingClientRect();
+
+mouseX=((event.clientX-rect.left)/rect.width-.5)*.4;
+
+mouseY=((event.clientY-rect.top)/rect.height-.5)*.3;
+
+});
+
+
+/* ANIMATION */
+
+let animationId;
+
+function animate() {
+
+animationId=requestAnimationFrame(animate);
+
+earth.rotation.y+=.0018;
+
+earth.rotation.x+=(mouseY-earth.rotation.x)*.015;
+
+earth.rotation.y+=(mouseX-earth.rotation.y)*.015;
+
+stars.rotation.y-=.0002;
+
+renderer.render(scene,camera);
+
+}
+
+
+animate();
+
+
+/* RESIZE */
+
+const resizeObserver = new ResizeObserver(()=>{
+
+const width=container.clientWidth;
+
+const height=container.clientHeight;
+
+camera.aspect=width/height;
+
+camera.updateProjectionMatrix();
+
+renderer.setSize(width,height);
+
+});
+
+resizeObserver.observe(container);
+
+
+return {
+
+destroy() {
+
+cancelAnimationFrame(animationId);
+
+resizeObserver.disconnect();
+
+renderer.dispose();
+
+}
+
+};
+
+}
+
+
+/* CREATE TWO GLOBES */
+
+createGlobe('globe',450);
+
+createGlobe('worldMapGlobe',430);
+
+
+</script>
+
+</body>
+
+</html>
+```
